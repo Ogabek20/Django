@@ -1,0 +1,58 @@
+{% load static %}
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}TadbirHub{% endblock %}</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{% static 'events/css/style.css' %}" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="{% url 'event_list' %}">🎉 TadbirHub</a>
+
+        <nav class="nav-links">
+          <a href="{% url 'event_list' %}">Tadbirlar</a>
+          <a href="{% url 'category_list' %}">Kategoriyalar</a>
+
+          {% if user.is_authenticated %}
+          <a href="{% url 'event_create' %}">➕ Tadbir</a>
+          <span class="user-chip">👤 {{ user.username }}</span>
+          <form
+            class="logout-form"
+            action="{% url 'logout' %}"
+            method="post"
+          >
+            {% csrf_token %}
+            <button type="submit">Chiqish</button>
+          </form>
+          {% else %}
+          <a href="{% url 'login' %}">Kirish</a>
+          <a class="nav-cta" href="{% url 'register' %}">Ro‘yxatdan o‘tish</a>
+          {% endif %}
+        </nav>
+      </div>
+    </header>
+
+    {% if messages %}
+    <div class="container messages">
+      {% for message in messages %}
+      <div class="message {{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <main class="container">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      TadbirHub — Django yakuniy loyihasi • {% now "Y" %}
+    </footer>
+  </body>
+</html>

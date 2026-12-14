@@ -1,0 +1,26 @@
+{% extends 'events/base.html' %}
+
+{% block title %}Tadbirni o‘chirish — TadbirHub{% endblock %}
+
+{% block content %}
+<div class="danger-card">
+  <div class="icon">🗑️</div>
+  <h1>Tadbirni o‘chirish</h1>
+  <p>
+    Rostdan ham <strong>“{{ event.title }}”</strong> tadbirini o‘chirmoqchimisiz?
+    Bu amalni ortga qaytarib bo‘lmaydi.
+  </p>
+
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-actions">
+      <button class="btn btn-danger" type="submit">
+        Ha, o‘chirish
+      </button>
+      <a class="btn btn-outline" href="{% url 'event_detail' event.id %}">
+        Bekor qilish
+      </a>
+    </div>
+  </form>
+</div>
+{% endblock %}

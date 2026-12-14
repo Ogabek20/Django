@@ -1,0 +1,28 @@
+{% extends 'events/base.html' %}
+
+{% block title %}Kirish — TadbirHub{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+  <h1>👋 Kirish</h1>
+  <p class="form-sub">Hisobingizga kirib, tadbirlarni boshqaring.</p>
+
+  {% if form.errors %}
+  <div class="message error" style="margin-bottom: 18px">
+    Foydalanuvchi nomi yoki parol xato.
+  </div>
+  {% endif %}
+
+  <form method="post">
+    {% csrf_token %} {{ form.as_p }} {% if next %}
+    <input type="hidden" name="next" value="{{ next }}" />
+    {% endif %}
+    <button class="btn btn-primary btn-block" type="submit">Kirish</button>
+  </form>
+
+  <p class="auth-alt">
+    Hisobingiz yo‘qmi?
+    <a href="{% url 'register' %}">Ro‘yxatdan o‘tish</a>
+  </p>
+</div>
+{% endblock %}

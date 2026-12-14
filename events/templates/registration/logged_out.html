@@ -1,0 +1,12 @@
+{% extends 'events/base.html' %}
+
+{% block title %}Chiqdingiz — TadbirHub{% endblock %}
+
+{% block content %}
+<div class="auth-card" style="text-align: center">
+  <div style="font-size: 3rem">👋</div>
+  <h1 style="margin-top: 10px">Siz tizimdan chiqdingiz</h1>
+  <p class="form-sub">Yana kirish uchun quyidagi tugmani bosing.</p>
+  <a class="btn btn-primary btn-block" href="{% url 'login' %}">Qayta kirish</a>
+</div>
+{% endblock %}

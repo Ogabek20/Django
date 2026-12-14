@@ -1,150 +1,114 @@
-<!DOCTYPE html>
-<html lang="uz">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ event.title }} — Tafsilotlar</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+{% extends 'events/base.html' %}
 
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 40px 20px;
-        }
+{% block title %}{{ event.title }} — TadbirHub{% endblock %}
 
-        .detail-card {
-            background: rgba(255, 255, 255, 0.97);
-            width: 100%;
-            max-width: 520px;
-            border-radius: 22px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
-            overflow: hidden;
-            animation: fadeUp 0.4s ease;
-        }
+{% block content %}
+<a class="back-link" href="{% url 'event_list' %}">← Tadbirlarga qaytish</a>
 
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+<article class="detail-card">
+  {% if event.image %}
+  <img
+    src="{{ event.image.url }}"
+    alt="{{ event.title }}"
+    class="detail-image"
+  />
+  {% endif %}
 
-        .detail-header {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: #fff;
-            padding: 36px 34px;
-        }
-
-        .detail-header .label {
-            font-size: 0.8rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            opacity: 0.8;
-            font-weight: 600;
-        }
-
-        .detail-header h1 {
-            font-size: 1.9rem;
-            font-weight: 700;
-            margin-top: 8px;
-            line-height: 1.25;
-        }
-
-        .detail-body {
-            padding: 32px 34px;
-        }
-
-        .info-row {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 16px 0;
-            border-bottom: 1px solid #eee;
-        }
-
-        .info-row:last-of-type { border-bottom: none; }
-
-        .info-row .icon {
-            width: 46px;
-            height: 46px;
-            border-radius: 14px;
-            background: linear-gradient(135deg, #667eea20, #764ba230);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.3rem;
-            flex-shrink: 0;
-        }
-
-        .info-row .text-label {
-            font-size: 0.78rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: #999;
-            font-weight: 600;
-        }
-
-        .info-row .value {
-            color: #2d2d44;
-            font-weight: 500;
-            font-size: 1.05rem;
-        }
-
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 26px;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: #fff;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.92rem;
-            padding: 12px 26px;
-            border-radius: 30px;
-            transition: opacity 0.2s ease, transform 0.2s ease;
-        }
-
-        .back-link:hover {
-            opacity: 0.88;
-            transform: translateX(-4px);
-        }
-    </style>
-</head>
-<body>
-    <div class="detail-card">
-        <div class="detail-header">
-            <span class="label">Tadbir tafsilotlari</span>
-            <h1>{{ event.title }}</h1>
-        </div>
-
-        <div class="detail-body">
-            <div class="info-row">
-                <div class="icon">📅</div>
-                <div>
-                    <div class="text-label">Sana</div>
-                    <div class="value">{{ event.date }}</div>
-                </div>
-            </div>
-
-            <div class="info-row">
-                <div class="icon">📍</div>
-                <div>
-                    <div class="text-label">Joylashuv</div>
-                    <div class="value">{{ event.location }}</div>
-                </div>
-            </div>
-
-            <a href="{% url 'event_list' %}" class="back-link">← Tadbirlarga qaytish</a>
-        </div>
+  <div class="detail-body">
+    <div class="detail-top">
+      <div>
+        {% if event.category %}
+        <a class="badge" href="{% url 'category_detail' event.category.id %}">
+          {{ event.category.name }}
+        </a>
+        {% else %}
+        <span class="badge muted-badge">Kategoriyasiz</span>
+        {% endif %}
+        <h1 class="detail-title">{{ event.title }}</h1>
+      </div>
     </div>
-</body>
-</html>
+
+    <div class="detail-meta">
+      <div class="meta-box">
+        <span class="label">Sana</span>
+        <span class="value">📅 {{ event.date|date:"d.m.Y" }}</span>
+      </div>
+      <div class="meta-box">
+        <span class="label">Joylashuv</span>
+        <span class="value">📍 {{ event.location }}</span>
+      </div>
+      <div class="meta-box">
+        <span class="label">Ishtirokchilar</span>
+        <span class="value">👥 {{ event.registrations.count }} kishi</span>
+      </div>
+      <div class="meta-box">
+        <span class="label">Muallif</span>
+        <span class="value">
+          👤 {% if event.created_by %}{{ event.created_by.username }}{% else %}Admin{% endif %}
+        </span>
+      </div>
+    </div>
+
+    <p class="detail-description">
+      {{ event.description|default:"Tadbir tavsifi kiritilmagan." }}
+    </p>
+
+    <section class="registration-box">
+      <div>
+        <h2>Ro‘yxatdan o‘tish</h2>
+        {% if is_registered %}
+        <p>Siz bu tadbirga ro‘yxatdan o‘tgansiz. ✅</p>
+        {% else %}
+        <p>Joyni band qilish uchun ro‘yxatdan o‘ting.</p>
+        {% endif %}
+      </div>
+
+      {% if user.is_authenticated %} {% if is_registered %}
+      <form
+        action="{% url 'event_unregister' event.id %}"
+        method="post"
+      >
+        {% csrf_token %}
+        <button class="btn btn-outline" type="submit">
+          Ro‘yxatdan o‘tishni bekor qilish
+        </button>
+      </form>
+      {% else %}
+      <form action="{% url 'event_register' event.id %}" method="post">
+        {% csrf_token %}
+        <button class="btn btn-primary" type="submit">
+          Ro‘yxatdan o‘tish
+        </button>
+      </form>
+      {% endif %} {% else %}
+      <a
+        class="btn btn-primary"
+        href="{% url 'login' %}?next={{ request.path|urlencode }}"
+      >
+        Kirish va ro‘yxatdan o‘tish
+      </a>
+      {% endif %}
+    </section>
+
+    {% if event.registrations.all %}
+    <section class="participants">
+      <h3>Ishtirokchilar</h3>
+      <div class="chips">
+        {% for registration in event.registrations.all %}
+        <span class="chip">👤 {{ registration.user.username }}</span>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %} {% if user.is_authenticated %}
+    <div class="detail-actions">
+      <a class="btn btn-outline btn-sm" href="{% url 'event_edit' event.id %}">
+        ✏️ Tahrirlash
+      </a>
+      <a class="btn btn-outline btn-sm" href="{% url 'event_delete' event.id %}">
+        🗑️ O‘chirish
+      </a>
+    </div>
+    {% endif %}
+  </div>
+</article>
+{% endblock %}

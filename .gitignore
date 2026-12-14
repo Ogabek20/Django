@@ -39,3 +39,11 @@ Thumbs.db
 ehthumbs.db
 Desktop.ini
 
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# collectstatic natijasi
+staticfiles/
+

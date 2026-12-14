@@ -1,0 +1,34 @@
+<article class="event-card">
+  <a class="event-cover-link" href="{% url 'event_detail' event.id %}">
+    {% if event.image %}
+    <img
+      src="{{ event.image.url }}"
+      alt="{{ event.title }}"
+      class="event-cover"
+    />
+    {% else %}
+    <div class="event-cover placeholder">🎫</div>
+    {% endif %}
+  </a>
+
+  <div class="event-card-body">
+    {% if event.category %}
+    <a class="badge" href="{% url 'category_detail' event.category.id %}">
+      {{ event.category.name }}
+    </a>
+    {% else %}
+    <span class="badge muted-badge">Kategoriyasiz</span>
+    {% endif %}
+
+    <h2>
+      <a href="{% url 'event_detail' event.id %}">{{ event.title }}</a>
+    </h2>
+
+    <div class="meta">📅 {{ event.date|date:"d.m.Y" }}</div>
+    <div class="meta">📍 {{ event.location }}</div>
+
+    <a class="card-link" href="{% url 'event_detail' event.id %}">
+      Batafsil →
+    </a>
+  </div>
+</article>

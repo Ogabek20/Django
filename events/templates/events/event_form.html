@@ -1,0 +1,32 @@
+{% extends 'events/base.html' %}
+
+{% block title %}{{ page_title }} — TadbirHub{% endblock %}
+
+{% block content %}
+<div class="form-card">
+  <h1>{{ page_title }}</h1>
+  <p class="form-sub">
+    Tadbir ma’lumotlarini to‘ldiring. Rasm yuklash ixtiyoriy.
+  </p>
+
+  {% if form.errors %}
+  <div class="message error" style="margin-bottom: 18px">
+    Iltimos, quyidagi xatolarni tuzating.
+  </div>
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %} {{ form.as_p }}
+
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">💾 Saqlash</button>
+      <a
+        class="btn btn-outline"
+        href="{% if event %}{% url 'event_detail' event.id %}{% else %}{% url 'event_list' %}{% endif %}"
+      >
+        Bekor qilish
+      </a>
+    </div>
+  </form>
+</div>
+{% endblock %}

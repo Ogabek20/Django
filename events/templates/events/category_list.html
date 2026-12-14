@@ -1,0 +1,32 @@
+{% extends 'events/base.html' %}
+
+{% block title %}Kategoriyalar — TadbirHub{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>🗂️ Kategoriyalar</h1>
+    <p>Tadbirlarni mavzular bo‘yicha ko‘rib chiqing</p>
+  </div>
+</section>
+
+{% if categories %}
+<div class="category-grid">
+  {% for category in categories %}
+  <a class="category-card" href="{% url 'category_detail' category.id %}">
+    <h2>{{ category.name }}</h2>
+    <p>
+      {{ category.description|default:"Bu kategoriya bo‘yicha tadbirlar." }}
+    </p>
+    <span class="count">{{ category.events_count }} ta tadbir</span>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty">
+  <div class="empty-icon">🗂️</div>
+  <h2>Hozircha kategoriyalar yo‘q</h2>
+  <p>Admin panel orqali kategoriya qo‘shishingiz mumkin.</p>
+</div>
+{% endif %}
+{% endblock %}
