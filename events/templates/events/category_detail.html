@@ -15,9 +15,9 @@
       • {{ events|length }} ta tadbir
     </p>
   </div>
-  {% if user.is_authenticated %}
-  <a class="btn btn-light" href="{% url 'event_create' %}">➕ Yangi tadbir</a>
-  {% endif %}
+  <a class="btn btn-light" href="{% url 'event_create' %}">
+    ➕ Tadbir kiritish
+  </a>
 </section>
 
 {% if events %}
