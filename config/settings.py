@@ -118,6 +118,12 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
+# Loyiha darajasidagi static papka
+STATICFILES_DIRS = [BASE_DIR / 'static']
+
+# collectstatic natijasi (production uchun)
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
 # Media files (uploaded images)
 # https://docs.djangoproject.com/en/6.1/topics/settings/#std-setting-MEDIA_ROOT
 MEDIA_URL = '/media/'

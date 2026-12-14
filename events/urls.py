@@ -26,6 +26,9 @@ urlpatterns = [
     path('categories/', views.category_list, name='category_list'),
     path('categories/<int:id>/', views.category_detail, name='category_detail'),
 
+    # Universitet / loyiha haqida
+    path('about/', views.about, name='about'),
+
     # Autentifikatsiya
     path('accounts/register/', views.register, name='register'),
     path(

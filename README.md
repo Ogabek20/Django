@@ -32,6 +32,7 @@ asosida yig‘ilgan.
 - `/accounts/login/` — kirish
 - `/accounts/logout/` — chiqish (POST)
 - `/admin/` — Django admin paneli
+- `/about/` — universitet, muallif, rasm va video (static fayllar)
 - `/api/events/`, `/api/categories/` — DRF API (bonus)
 
 ### Foydalanuvchi rollari
@@ -49,7 +50,8 @@ asosida yig‘ilgan.
 - Pillow (`ImageField` uchun)
 - SQLite
 - pytest + pytest-django
-- HTML, CSS (Poppins shrifti, responsive dizayn)
+- HTML, CSS (Space Grotesk + Manrope, dark theme, responsive dizayn)
+- Static fayllar: banner, JDU logotipi, profil rasmi, video va CSS
 
 ## 3. Loyiha tuzilishi
 
@@ -64,16 +66,54 @@ Django/
 │   ├── api.py           # DRF ViewSetlar
 │   ├── serializers.py   # DRF serializerlar
 │   ├── admin.py         # modellar admin panelda
-│   ├── static/events/css/style.css
-│   ├── templates/       # base, tadbirlar, kategoriyalar, auth
+│   ├── templates/       # base, tadbirlar, kategoriyalar, auth, about
 │   └── tests/           # pytest testlari
+├── static/              # STATICFILES_DIRS
+│   ├── css/style.css
+│   ├── images/banner.jpg, jdu-logo.svg, profile.jpg, video-poster.jpg
+│   └── video/intro.mp4
 ├── media/               # yuklangan rasmlar (gitignore)
 ├── pytest.ini
 ├── requirements.txt
 └── manage.py
 ```
 
-## 4. O‘rnatish va ishga tushirish
+## 4. Static fayllar (10-hafta)
+
+`config/settings.py` da sozlangan:
+
+```python
+STATIC_URL = 'static/'
+STATICFILES_DIRS = [BASE_DIR / 'static']
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+```
+
+`static/` papkasidagi fayllar:
+
+| Fayl | Vazifasi |
+| --- | --- |
+| `css/style.css` | Butun sayt dizayni |
+| `images/banner.jpg` | Bosh sahifadagi katta banner foni |
+| `images/jdu-logo.svg` | JDU logotipi va favicon |
+| `images/profile.jpg` | Muallifning shaxsiy surati (hozircha placeholder) |
+| `images/video-poster.jpg` | Video uchun poster |
+| `video/intro.mp4` | 5 soniyalik qisqa tanishtiruv videosi |
+
+Shablonlarda `{% load static %}` va `{% static '...' %}` ishlatiladi:
+
+```django
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}" />
+<img src="{% static 'images/jdu-logo.svg' %}" alt="JDU" />
+<video controls poster="{% static 'images/video-poster.jpg' %}">
+  <source src="{% static 'video/intro.mp4' %}" type="video/mp4" />
+</video>
+```
+
+> **Muhim:** `static/images/profile.jpg` — vaqtinchalik avatar. Uni o‘zingizning
+> shaxsiy suratingiz bilan bir xil nomda almashtiring (tavsiya: 600×600 px).
+
+## 5. O‘rnatish va ishga tushirish
 
 ```powershell
 # Virtual muhit (ixtiyoriy)
@@ -95,16 +135,16 @@ python manage.py runserver
 
 Brauzerda: <http://127.0.0.1:8000/>
 
-## 5. Testlar
+## 6. Testlar
 
 ```powershell
 python -m pytest
 ```
 
-Testlar model, CRUD view, autentifikatsiya va API endpointlarini qamrab oladi.
-`pytest.ini` da `DJANGO_SETTINGS_MODULE=config.settings` sozlangan.
+Testlar model, CRUD view, autentifikatsiya, API va static fayllarni qamrab
+oladi. `pytest.ini` da `DJANGO_SETTINGS_MODULE=config.settings` sozlangan.
 
-## 6. API (bonus)
+## 7. API (bonus)
 
 | Metod | Endpoint | Vazifasi |
 | --- | --- | --- |
@@ -116,7 +156,7 @@ Testlar model, CRUD view, autentifikatsiya va API endpointlarini qamrab oladi.
 | GET | `/api/categories/` | Kategoriyalar ro‘yxati |
 | GET | `/api/categories/<id>/` | Bitta kategoriya |
 
-## 7. Git
+## 8. Git
 
 Loyiha Git bilan boshqariladi. `.gitignore` da `db.sqlite3`, `media/`,
 `__pycache__/`, virtual muhit va test keshlari istisno qilingan.

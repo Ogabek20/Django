@@ -33,6 +33,8 @@ def event_list(request):
         'categories': categories,
         'query': query,
         'selected_category': category_id,
+        'total_events': Event.objects.count(),
+        'total_categories': Category.objects.count(),
     })
 
 
@@ -44,6 +46,15 @@ class EventListView(ListView):
 
     def get_queryset(self):
         return Event.objects.select_related('category')
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['categories'] = Category.objects.annotate(
+            events_count=Count('events')
+        )
+        context['total_events'] = Event.objects.count()
+        context['total_categories'] = Category.objects.count()
+        return context
 
 
 # Detail view
@@ -150,6 +161,10 @@ def category_list(request):
     return render(request, 'events/category_list.html', {
         'categories': categories,
     })
+
+
+def about(request):
+    return render(request, 'events/about.html')
 
 
 def category_detail(request, id):

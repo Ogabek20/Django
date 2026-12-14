@@ -4,30 +4,47 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="TadbirHub — Jizzax Davlat Universiteti talabalari uchun tadbirlar platformasi."
+    />
     <title>{% block title %}TadbirHub{% endblock %}</title>
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="icon"
+      type="image/svg+xml"
+      href="{% static 'images/jdu-logo.svg' %}"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="{% static 'events/css/style.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
   </head>
   <body>
     <header class="site-header">
       <div class="container nav">
-        <a class="brand" href="{% url 'event_list' %}">🎉 TadbirHub</a>
+        <a class="brand" href="{% url 'event_list' %}">
+          <img
+            class="brand-logo"
+            src="{% static 'images/jdu-logo.svg' %}"
+            alt="JDU logotipi"
+          />
+          <span>Tadbir<span class="brand-accent">Hub</span></span>
+        </a>
 
         <nav class="nav-links">
           <a href="{% url 'event_list' %}">Tadbirlar</a>
           <a href="{% url 'category_list' %}">Kategoriyalar</a>
-          <a class="nav-cta" href="{% url 'event_create' %}">➕ Tadbir kiritish</a>
+          <a href="{% url 'about' %}">Universitet</a>
+          <a class="nav-cta" href="{% url 'event_create' %}">
+            ➕ Tadbir kiritish
+          </a>
 
           {% if user.is_authenticated %}
           <span class="user-chip">👤 {{ user.username }}</span>
-          <form
-            class="logout-form"
-            action="{% url 'logout' %}"
-            method="post"
-          >
+          <form class="logout-form" action="{% url 'logout' %}" method="post">
             {% csrf_token %}
             <button type="submit">Chiqish</button>
           </form>
@@ -52,7 +69,30 @@
     </main>
 
     <footer class="site-footer">
-      TadbirHub — Django yakuniy loyihasi • {% now "Y" %}
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <img src="{% static 'images/jdu-logo.svg' %}" alt="JDU logotipi" />
+          <div>
+            <strong>TadbirHub</strong>
+            <p>
+              Jizzax Davlat Universiteti talabalari uchun tadbirlar
+              platformasi. Tadbirlarni toping, ulashing va birga bo‘ling.
+            </p>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <a href="{% url 'event_list' %}">Tadbirlar</a>
+          <a href="{% url 'category_list' %}">Kategoriyalar</a>
+          <a href="{% url 'about' %}">Universitet</a>
+          <a href="{% url 'event_create' %}">Tadbir kiritish</a>
+        </div>
+
+        <div class="footer-copy">
+          © {% now "Y" %} TadbirHub • Django yakuniy loyihasi • Jizzax Davlat
+          Universiteti
+        </div>
+      </div>
     </footer>
   </body>
 </html>

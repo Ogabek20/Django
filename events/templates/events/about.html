@@ -1,0 +1,90 @@
+{% extends 'events/base.html' %} {% load static %}
+
+{% block title %}Universitet va loyiha — TadbirHub{% endblock %}
+
+{% block content %}
+<section class="about-hero">
+  <div>
+    <span class="banner-eyebrow">Jizzax Davlat Universiteti</span>
+    <h1>Loyiha va <span class="grad-text">muallif</span></h1>
+    <p>
+      TadbirHub — universitet talabalari uchun tadbirlarni topish, qo‘shish va
+      ularga ro‘yxatdan o‘tish imkonini beruvchi Django loyihasi. Ushbu
+      sahifadagi barcha vizual materiallar static fayllar orqali ulanadi.
+    </p>
+  </div>
+  <img
+    class="about-hero-logo"
+    src="{% static 'images/jdu-logo.svg' %}"
+    alt="Jizzax Davlat Universiteti logotipi"
+  />
+</section>
+
+<div class="about-grid">
+  <article class="media-card profile-card">
+    <img
+      class="profile-photo"
+      src="{% static 'images/profile.jpg' %}"
+      alt="Ogabek Qodirov"
+    />
+    <h2>Ogabek Qodirov</h2>
+    <p class="role">Talaba • Django dasturchi</p>
+    <p>
+      Ushbu loyiha Django asosida yaratilgan bo‘lib, CRUD, autentifikatsiya,
+      REST API va testlarni o‘z ichiga oladi.
+    </p>
+    <div class="tag-row">
+      <span class="tag">Django</span>
+      <span class="tag">DRF</span>
+      <span class="tag">pytest</span>
+      <span class="tag">Static files</span>
+    </div>
+  </article>
+
+  <article class="media-card">
+    <h2>JDU logotipi</h2>
+    <div class="logo-showcase">
+      <img
+        src="{% static 'images/jdu-logo.svg' %}"
+        alt="JDU logotipi"
+      />
+    </div>
+    <p>
+      Jizzax Davlat Universiteti logotipi loyihaning brendi, favicon’i va
+      bannerida ishlatilgan. Fayl manzili:
+      <code>static/images/jdu-logo.svg</code>.
+    </p>
+  </article>
+
+  <article class="media-card video-card">
+    <h2>Qisqa tanishtiruv videosi</h2>
+    <video
+      controls
+      preload="metadata"
+      poster="{% static 'images/video-poster.jpg' %}"
+    >
+      <source src="{% static 'video/intro.mp4' %}" type="video/mp4" />
+      Brauzeringiz videoni qo‘llab-quvvatlamaydi.
+    </video>
+    <p>
+      Video <code>static/video/intro.mp4</code> faylidan <code>{% templatetag openblock %} static {% templatetag closeblock %}</code>
+      tegi yordamida yuklanadi. Poster rasmi ham static papkada saqlanadi.
+    </p>
+  </article>
+
+  <article class="media-card">
+    <h2>Static fayllar tuzilishi</h2>
+    <p>
+      <code>STATICFILES_DIRS</code> sozlamasi orqali loyiha ildizidagi
+      <code>static/</code> papkasi ulangan.
+    </p>
+    <ul class="static-list">
+      <li><span>Banner rasmi</span><code>images/banner.jpg</code></li>
+      <li><span>JDU logotipi</span><code>images/jdu-logo.svg</code></li>
+      <li><span>Shaxsiy surat</span><code>images/profile.jpg</code></li>
+      <li><span>Video</span><code>video/intro.mp4</code></li>
+      <li><span>Asosiy CSS</span><code>css/style.css</code></li>
+    </ul>
+  </article>
+</div>
+{% endblock %}

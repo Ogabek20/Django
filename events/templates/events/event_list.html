@@ -1,56 +1,137 @@
-{% extends 'events/base.html' %}
+{% extends 'events/base.html' %} {% load static %}
 
 {% block title %}Tadbirlar — TadbirHub{% endblock %}
 
 {% block content %}
-<section class="hero">
-  <div>
-    <h1>🎉 Tadbirlar</h1>
-    <p>Yaqinlashib kelayotgan tadbirlarni toping va ro‘yxatdan o‘ting</p>
+<section class="home-banner">
+  <div class="banner-inner">
+    <div class="banner-copy">
+      <span class="banner-eyebrow">
+        Jizzax Davlat Universiteti • Tadbirlar platformasi
+      </span>
+
+      <h1 class="banner-title">
+        Tadbirlarni <span class="grad-text">kashf et</span>,<br />
+        birga bo‘l.
+      </h1>
+
+      <p class="banner-sub">
+        Universitet hayotidagi eng qiziqarli tadbirlar, festivallar va
+        uchrashuvlar — barchasi bir joyda. Tanlang, ro‘yxatdan o‘ting va yangi
+        do‘stlar orttiring.
+      </p>
+
+      <div class="banner-actions">
+        <a class="btn btn-primary" href="#events">Tadbirlarni ko‘rish</a>
+        <a class="btn btn-ghost" href="{% url 'event_create' %}">
+          ➕ Tadbir kiritish
+        </a>
+      </div>
+
+      <div class="banner-stats">
+        <div class="stat">
+          <strong>{{ total_events }}</strong>
+          <span>Tadbirlar</span>
+        </div>
+        <div class="stat">
+          <strong>{{ total_categories }}</strong>
+          <span>Kategoriyalar</span>
+        </div>
+        <div class="stat">
+          <strong>100%</strong>
+          <span>Bepul</span>
+        </div>
+      </div>
+    </div>
+
+    <aside class="banner-card">
+      <img src="{% static 'images/jdu-logo.svg' %}" alt="JDU logotipi" />
+      <div>
+        <h3>Jizzax Davlat Universiteti</h3>
+        <p>Talabalar hayotini yorqin tadbirlar bilan to‘ldiramiz.</p>
+      </div>
+      <a href="{% url 'about' %}">Batafsil →</a>
+    </aside>
   </div>
-  <a class="btn btn-light" href="{% url 'event_create' %}">
-    ➕ Tadbir kiritish
-  </a>
 </section>
 
-<form class="filters" method="get">
-  <input
-    type="search"
-    name="q"
-    value="{{ query|default:'' }}"
-    placeholder="Nomi yoki joylashuvi bo‘yicha qidirish..."
-  />
-  <select name="category">
-    <option value="">Barcha kategoriyalar</option>
-    {% for category in categories %}
-    <option
-      value="{{ category.id }}"
-      {% if selected_category == category.id|stringformat:"s" %}selected{% endif %}
-    >
-      {{ category.name }} ({{ category.events_count }})
-    </option>
-    {% endfor %}
-  </select>
-  <button class="btn btn-primary" type="submit">Qidirish</button>
-</form>
-
-{% if events %}
-<div class="event-grid">
-  {% for event in events %} {% include 'events/_event_card.html' %} {% endfor %}
-</div>
-{% else %}
-<div class="empty">
-  <div class="empty-icon">📭</div>
-  <h2>Tadbirlar topilmadi</h2>
-  <p>
-    {% if query or selected_category %} Qidiruv shartlarini o‘zgartirib
-    ko‘ring. {% else %} Hozircha tadbirlar yo‘q. {% endif %}
-  </p>
-  {% if user.is_authenticated %}
-  <p style="margin-top: 14px">
-    <a href="{% url 'event_create' %}">Birinchi tadbirni qo‘shing →</a>
-  </p>
-  {% endif %}
+{% if categories %}
+<div class="category-strip">
+  <a class="category-pill" href="{% url 'event_list' %}">
+    Barchasi <span>{{ total_events }}</span>
+  </a>
+  {% for category in categories %}
+  <a class="category-pill" href="{% url 'category_detail' category.id %}">
+    {{ category.name }} <span>{{ category.events_count }}</span>
+  </a>
+  {% endfor %}
 </div>
 {% endif %}
+
+<section id="events">
+  <div class="section-head">
+    <div>
+      <h2>Yaqinlashib kelayotgan tadbirlar</h2>
+      <p>O‘zingizga mos tadbirni tanlang va bugunoq ro‘yxatdan o‘ting.</p>
+    </div>
+    <a class="section-link" href="{% url 'category_list' %}">
+      Kategoriyalar →
+    </a>
+  </div>
+
+  <form class="filters" method="get">
+    <input
+      type="search"
+      name="q"
+      value="{{ query|default:'' }}"
+      placeholder="Nomi yoki joylashuvi bo‘yicha qidirish..."
+    />
+    <select name="category">
+      <option value="">Barcha kategoriyalar</option>
+      {% for category in categories %}
+      <option
+        value="{{ category.id }}"
+        {% if selected_category == category.id|stringformat:"s" %}selected{% endif %}
+      >
+        {{ category.name }} ({{ category.events_count }})
+      </option>
+      {% endfor %}
+    </select>
+    <button class="btn btn-primary" type="submit">Qidirish</button>
+  </form>
+
+  {% if events %}
+  <div class="event-grid">
+    {% for event in events %} {% include 'events/_event_card.html' %} {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty">
+    <div class="empty-icon">📭</div>
+    <h2>Tadbirlar topilmadi</h2>
+    <p>
+      {% if query or selected_category %} Qidiruv shartlarini o‘zgartirib
+      ko‘ring. {% else %} Hozircha tadbirlar yo‘q. {% endif %}
+    </p>
+    {% if user.is_authenticated %}
+    <p style="margin-top: 14px">
+      <a href="{% url 'event_create' %}">Birinchi tadbirni qo‘shing →</a>
+    </p>
+    {% endif %}
+  </div>
+  {% endif %}
+</section>
+
+<section class="university-strip">
+  <img src="{% static 'images/jdu-logo.svg' %}" alt="JDU logotipi" />
+  <div class="strip-copy">
+    <h2>Universitet hayotini birga yaratamiz</h2>
+    <p>
+      JDU talabalari uchun tadbirlar, video va loyiha haqida batafsil
+      ma’lumotni universitet sahifasida topishingiz mumkin.
+    </p>
+  </div>
+  <a class="btn btn-ghost btn-sm" href="{% url 'about' %}">
+    Universitet haqida →
+  </a>
+</section>
 {% endblock %}
