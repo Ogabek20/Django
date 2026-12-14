@@ -7,7 +7,7 @@
   <div class="banner-inner">
     <div class="banner-copy">
       <span class="banner-eyebrow">
-        Jizzax Davlat Universiteti • Tadbirlar platformasi
+        Japan Digital University • Tadbirlar platformasi
       </span>
 
       <h1 class="banner-title">
@@ -47,7 +47,7 @@
     <aside class="banner-card">
       <img src="{% static 'images/jdu-logo.svg' %}" alt="JDU logotipi" />
       <div>
-        <h3>Jizzax Davlat Universiteti</h3>
+        <h3>Japan Digital University</h3>
         <p>Talabalar hayotini yorqin tadbirlar bilan to‘ldiramiz.</p>
       </div>
       <a href="{% url 'about' %}">Batafsil →</a>
@@ -119,6 +119,35 @@
     {% endif %}
   </div>
   {% endif %}
+</section>
+
+<section class="video-feature">
+  <div class="video-copy">
+    <span class="banner-eyebrow">YouTube • Tadbirlar</span>
+    <h2>Tadbirlarimizni videoda tomosha qiling</h2>
+    <p>
+      Universitet tadbirlari, festivallar va uchrashuvlardan eng yorqin
+      lavhalar. Videoni shu yerda tomosha qiling yoki YouTube’da oching.
+    </p>
+    <a
+      class="btn btn-primary"
+      href="https://youtu.be/o25tU5iKmX8?si=knvFR4B5MzPVTIZi"
+      target="_blank"
+      rel="noopener"
+    >
+      YouTube’da ochish ↗
+    </a>
+  </div>
+  <div class="video-embed">
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/o25tU5iKmX8"
+      title="Tadbirlar haqida YouTube video"
+      loading="lazy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen
+    ></iframe>
+  </div>
 </section>
 
 <section class="university-strip">

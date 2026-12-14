@@ -1,22 +1,30 @@
-{% extends 'events/base.html' %} {% load static %}
+﻿{% extends 'events/base.html' %} {% load static %}
 
 {% block title %}Universitet va loyiha — TadbirHub{% endblock %}
 
 {% block content %}
 <section class="about-hero">
   <div>
-    <span class="banner-eyebrow">Jizzax Davlat Universiteti</span>
+    <span class="banner-eyebrow">Japan Digital University</span>
     <h1>Loyiha va <span class="grad-text">muallif</span></h1>
     <p>
       TadbirHub — universitet talabalari uchun tadbirlarni topish, qo‘shish va
       ularga ro‘yxatdan o‘tish imkonini beruvchi Django loyihasi. Ushbu
       sahifadagi barcha vizual materiallar static fayllar orqali ulanadi.
     </p>
+    <a
+      class="btn btn-ghost btn-sm"
+      href="https://youtu.be/o25tU5iKmX8?si=knvFR4B5MzPVTIZi"
+      target="_blank"
+      rel="noopener"
+    >
+      ▶ Tadbirlar haqida YouTube video
+    </a>
   </div>
   <img
     class="about-hero-logo"
     src="{% static 'images/jdu-logo.svg' %}"
-    alt="Jizzax Davlat Universiteti logotipi"
+    alt="Japan Digital University logotipi"
   />
 </section>
 
@@ -28,7 +36,7 @@
       alt="Ogabek Qodirov"
     />
     <h2>Ogabek Qodirov</h2>
-    <p class="role">Talaba • Django dasturchi</p>
+    <p class="role">JDU talabasi • Django dasturchi</p>
     <p>
       Ushbu loyiha Django asosida yaratilgan bo‘lib, CRUD, autentifikatsiya,
       REST API va testlarni o‘z ichiga oladi.
@@ -50,7 +58,7 @@
       />
     </div>
     <p>
-      Jizzax Davlat Universiteti logotipi loyihaning brendi, favicon’i va
+      Japan Digital University logotipi loyihaning brendi, favicon’i va
       bannerida ishlatilgan. Fayl manzili:
       <code>static/images/jdu-logo.svg</code>.
     </p>
@@ -88,3 +96,4 @@
   </article>
 </div>
 {% endblock %}
+

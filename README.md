@@ -1,4 +1,4 @@
-# TadbirHub — Django yakuniy loyihasi
+﻿# TadbirHub — Django yakuniy loyihasi
 
 Tadbirlarni ko‘rish, qo‘shish, tahrirlash va ularga ro‘yxatdan o‘tish uchun
 oddiy Django veb-ilovasi. Loyiha 14–15-hafta yakuniy topshirig‘i talablari
@@ -113,7 +113,16 @@ Shablonlarda `{% load static %}` va `{% static '...' %}` ishlatiladi:
 > **Muhim:** `static/images/profile.jpg` — vaqtinchalik avatar. Uni o‘zingizning
 > shaxsiy suratingiz bilan bir xil nomda almashtiring (tavsiya: 600×600 px).
 
-## 5. O‘rnatish va ishga tushirish
+## 5. YouTube video
+
+Bosh sahifada va `/about/` sahifasida tadbirlar haqidagi YouTube video
+joylashtirilgan:
+
+- Havola: <https://youtu.be/o25tU5iKmX8>
+- Embed: `https://www.youtube-nocookie.com/embed/o25tU5iKmX8`
+- Bosh sahifada `iframe`, `/about/` sahifasida esa tashqi havola tugmasi
+
+## 6. O‘rnatish va ishga tushirish
 
 ```powershell
 # Virtual muhit (ixtiyoriy)
@@ -135,7 +144,7 @@ python manage.py runserver
 
 Brauzerda: <http://127.0.0.1:8000/>
 
-## 6. Testlar
+## 7. Testlar
 
 ```powershell
 python -m pytest
@@ -144,7 +153,7 @@ python -m pytest
 Testlar model, CRUD view, autentifikatsiya, API va static fayllarni qamrab
 oladi. `pytest.ini` da `DJANGO_SETTINGS_MODULE=config.settings` sozlangan.
 
-## 7. API (bonus)
+## 8. API (bonus)
 
 | Metod | Endpoint | Vazifasi |
 | --- | --- | --- |
@@ -156,7 +165,7 @@ oladi. `pytest.ini` da `DJANGO_SETTINGS_MODULE=config.settings` sozlangan.
 | GET | `/api/categories/` | Kategoriyalar ro‘yxati |
 | GET | `/api/categories/<id>/` | Bitta kategoriya |
 
-## 8. Git
+## 9. Git
 
 Loyiha Git bilan boshqariladi. `.gitignore` da `db.sqlite3`, `media/`,
 `__pycache__/`, virtual muhit va test keshlari istisno qilingan.
@@ -166,3 +175,5 @@ git add .
 git commit -m "Yakuniy loyiha: CRUD, autentifikatsiya, API va testlar"
 git push origin main
 ```
+
+
